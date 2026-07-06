@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confins - FO Handling Dashboard</title>
+    <!-- Menggunakan Tailwind CSS untuk styling instan yang modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        corporate: '#0d3b66',
+                        accent: '#e63946',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-corporate text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-car-side text-2xl mr-3"></i>
+                    <span class="font-bold text-xl tracking-wider">CONFINS <span class="text-gray-300 text-sm font-normal ml-2">v.3.2</span></span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm bg-blue-800 px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot mr-1"></i> Cabang Jakarta Sentral</span>
+                    <div class="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center text-corporate font-bold">
+                        FO
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Header Section -->
+        <div class="flex justify-between items-end mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Bucket Penanganan Harian (8 - 30 Hari)</h1>
+                <p class="text-sm text-gray-500 mt-1">Daftar tugas Field Officer. Sistem otomatis mengurutkan prioritas berdasarkan riwayat keterlambatan.</p>
+            </div>
+            <div>
+                <button class="bg-corporate hover:bg-blue-800 text-white px-4 py-2 rounded shadow transition">
+                    <i class="fa-solid fa-download mr-2"></i> Export Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded shadow-sm">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-blue-800">System Update: Auto-Flagging Prioritas</h3>
+                    <p class="text-sm text-blue-700 mt-1">
+                        Aplikasi dengan riwayat menunggak >2 kali dalam 6 bulan terakhir kini otomatis mendapat flag <span class="font-bold text-accent">OVD Berulang</span> dan ditempatkan di urutan teratas untuk dikunjungi pertama kali.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">No. Kontrak / Nama</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Unit / Nopol</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">OD (Hari)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Angsuran Tertunggak</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Flagging Sistem</th>
+                            <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        
+                        <!-- ROW 1: PRIORITAS (OVD Berulang) -->
+                        <tr class="bg-red-50 hover:bg-red-100 transition border-l-4 border-l-accent">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">01299384756</div>
+                                <div class="text-sm text-gray-600">Budi Santoso</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Avanza 1.5 G CVT</div>
+                                <div class="text-xs text-gray-500">B 1234 XYZ</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-accent">
+                                14 Hari
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                Rp 4.500.000
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200">
+                                    <i class="fa-solid fa-triangle-exclamation mr-1 mt-0.5"></i> OVD BERULANG (Residivis)
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <button class="bg-accent text-white px-3 py-1 rounded hover:bg-red-700 text-xs font-bold transition">
+                                    Handling Plan
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 2: PRIORITAS (OVD Berulang) -->
+                        <tr class="bg-red-50 hover:bg-red-100 transition border-l-4 border-l-accent">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">01299381122</div>
+                                <div class="text-sm text-gray-600">Siti Aminah</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Raize 1.0T GR Sport</div>
+                                <div class="text-xs text-gray-500">B 5678 ABC</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-accent">
+                                12 Hari
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                Rp 6.200.000
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200">
+                                    <i class="fa-solid fa-triangle-exclamation mr-1 mt-0.5"></i> OVD BERULANG (Residivis)
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <button class="bg-accent text-white px-3 py-1 rounded hover:bg-red-700 text-xs font-bold transition">
+                                    Handling Plan
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 3: NORMAL -->
+                        <tr class="hover:bg-gray-50 transition border-l-4 border-l-transparent">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">01299388899</div>
+                                <div class="text-sm text-gray-600">Agus Pratama</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Innova Zenix 2.0 V</div>
+                                <div class="text-xs text-gray-500">B 9999 DEF</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                9 Hari
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                Rp 8.100.000
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 border border-green-200">
+                                    Baru Pertama OVD
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded hover:bg-gray-300 text-xs font-bold transition">
+                                    Handling Plan
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- ROW 4: NORMAL -->
+                        <tr class="hover:bg-gray-50 transition border-l-4 border-l-transparent">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">01299384455</div>
+                                <div class="text-sm text-gray-600">Dewi Lestari</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Agya 1.2 G</div>
+                                <div class="text-xs text-gray-500">B 4321 JKL</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                8 Hari
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                Rp 3.200.000
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 border border-green-200">
+                                    Baru Pertama OVD
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded hover:bg-gray-300 text-xs font-bold transition">
+                                    Handling Plan
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination Footer -->
+            <div class="bg-white px-4 py-3 border-t border-gray-200 flex items-center justify-between sm:px-6">
+                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            Menampilkan <span class="font-medium">1</span> s/d <span class="font-medium">4</span> dari <span class="font-medium">45</span> data bucket
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                            <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span>Previous</span>
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-blue-600 text-sm font-medium">
+                                1
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 text-sm font-medium">
+                                2
+                            </a>
+                            <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span>Next</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
