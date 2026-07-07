@@ -3,265 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confins - FO Handling Dashboard</title>
-    <!-- Menggunakan Tailwind CSS -->
+    <title>CONFINS - Field Collection Admin Activity</title>
+    <!-- Tailwind CSS untuk Layouting -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CSS Custom untuk meniru UI legacy CONFINS */
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; background-color: #ffffff; }
+        .bg-confins-dark { background-color: #004d60; }
+        .bg-confins-light { background-color: #006b8f; }
+        .bg-confins-table-header { background-color: #5a5468; }
+        .text-confins-gold { color: #f7ea7b; }
+        .btn-search { background: linear-gradient(to bottom, #fdf6a1, #f7ea7b); border: 1px solid #d6c85e; color: #333; font-weight: bold; padding: 2px 20px; cursor: pointer; }
+        .btn-search:hover { background: #fdf6a1; }
+        .input-confins { border: 1px solid #a5acb5; padding: 2px 4px; font-size: 11px; width: 100%; height: 20px;}
+        .label-confins { width: 150px; display: inline-block; color: #333; }
+        .req-star { color: red; font-weight: bold; }
+        
+        table.confins-grid { border-collapse: collapse; width: 100%; white-space: nowrap; }
+        table.confins-grid th { border: 1px solid #d1d5db; padding: 4px 6px; text-align: center; color: white; font-weight: bold; text-transform: uppercase; }
+        table.confins-grid td { border: 1px solid #d1d5db; padding: 4px 6px; color: #333; }
+        .row-even { background-color: #f0f8ff; }
+        .row-odd { background-color: #ffffff; }
+        
+        /* Highlight khusus untuk fitur FO Baru */
+        .highlight-row { background-color: #fff1f2 !important; border-left: 3px solid #e11d48; }
+        .badge-residivis { background-color: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 10px; border: 1px solid #f87171; }
+        .btn-sp { background-color: #eab308; color: #000; border: 1px solid #a16207; padding: 2px 6px; border-radius: 3px; font-weight: bold; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        .btn-sp:hover { background-color: #facc15; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- TOP BAR CONFINS -->
+    <div class="flex items-center justify-between px-2 py-1 bg-confins-dark text-white text-xs border-b border-gray-400">
+        <div>
+            <span class="font-bold text-lg mr-1 italic">CONFINS</span>
+            Welcome, KURNIAWAN, Jakarta Central AR, RECOVERY AND SOLUTION OFFICER <i class="fa-solid fa-caret-down"></i>
+        </div>
+        <div class="space-x-3">
+            <a href="#" class="hover:text-gray-300"><i class="fa-solid fa-home"></i> HOME</a>
+            <a href="#" class="hover:text-gray-300"><i class="fa-solid fa-wrench"></i> SETTING</a>
+            <a href="#" class="hover:text-gray-300"><i class="fa-solid fa-power-off"></i> LOGOUT</a>
+        </div>
+    </div>
+    <div class="text-right px-2 py-0.5 bg-gray-100 text-gray-600 text-xs border-b border-gray-300">
+        Tuesday, 07 July 2026
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- LEFT MENU TABS (Dummy) -->
+        <div class="w-8 bg-confins-light flex flex-col items-center py-4 space-y-8 border-r border-gray-400">
+            <div class="transform -rotate-90 text-white font-bold tracking-widest mt-8">MENU</div>
+            <div class="transform -rotate-90 text-white font-bold tracking-widest mt-24">FAVOURITE</div>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="flex-1 overflow-y-auto bg-white flex flex-col">
+            
+            <!-- Breadcrumb / Page Title -->
+            <div class="text-white text-xs px-2 py-0.5" style="background-color: #006080;">
+                Collection/Field Collection/FieldCollAdminActivity
+            </div>
+            <div class="bg-confins-light text-white font-bold px-2 py-1 uppercase text-sm border-b-2 border-yellow-400">
+                FIELD COLLECTION ADMIN ACTIVITY
+            </div>
+
+            <!-- SEARCH PANEL -->
+            <div class="p-2 border-b border-gray-300 shadow-sm">
+                <div class="font-bold text-xs mb-1">Search</div>
+                <div class="border-t-2 border-yellow-400 mb-2"></div>
+                
+                <div class="grid grid-cols-2 gap-x-8 gap-y-1">
+                    <!-- Column 1 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Collection Group</span>
+                        <div class="flex-1">Jakarta Central AR <span class="req-star">*</span></div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Collector</span>
+                        <div class="flex-1">
+                            <select class="input-confins">
+                                <option>KURNIAWAN (Internal)</option>
+                            </select>
+                            <span class="req-star">*</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 1 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Office Name</span>
+                        <div class="flex-1">
+                            <select class="input-confins w-1/3"><option>All</option></select>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Agreement No</span>
+                        <div class="flex-1"><input type="text" class="input-confins w-2/3"></div>
+                    </div>
+
+                    <!-- Column 1 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Customer Name</span>
+                        <div class="flex-1"><input type="text" class="input-confins w-2/3"></div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Is VIP</span>
+                        <div class="flex-1">
+                            <select class="input-confins w-1/4"><option>All</option></select>
+                        </div>
+                    </div>
+
+                    <!-- Column 1 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Is Premium</span>
+                        <div class="flex-1">
+                            <select class="input-confins w-1/4"><option>All</option></select>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">WOP</span>
+                        <div class="flex-1">
+                            <select class="input-confins w-1/3"><option>All</option></select>
+                        </div>
+                    </div>
+
+                    <!-- Column 1: BUCKET NAME (INTERACTIVE) -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Collection Bucket Name</span>
+                        <div class="flex-1">
+                            <select id="bucketSelect" class="input-confins w-2/3 bg-yellow-50">
+                                <option value="">Select One</option>
+                                <option value="FO">FIELD OFFICER</option>
+                                <option value="FRO">FIELD REPOSSESSION OFFICER</option>
+                                <option value="FAE">FLEET ACCOUNT EXECUTIVE</option>
+                                <option value="RSO">RECOVERY AND SOLUTION OFFICER</option>
+                            </select>
+                            <span class="req-star">*</span>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="flex items-center">
+                        <span class="label-confins">Already Plan</span>
+                        <div class="flex-1">
+                            <select class="input-confins w-1/4"><option>All</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end mt-3 space-x-2">
+                    <button onclick="searchData()" class="btn-search">SEARCH</button>
+                    <button onclick="resetData()" class="text-gray-500 hover:text-gray-800 font-bold px-2 cursor-pointer">RESET</button>
+                </div>
+            </div>
+
+            <!-- GRID PANEL -->
+            <div class="flex-1 flex flex-col mt-2 px-2 overflow-hidden">
+                <div class="font-bold text-xs mb-1">[-] Agreement Listing</div>
+                
+                <div class="bg-confins-dark text-white text-xs px-2 py-1 font-bold border border-gray-400">
+                    Refresh Grid
+                </div>
+                
+                <div class="overflow-auto border border-t-0 border-gray-400 flex-1">
+                    <table class="confins-grid" id="mainTable">
+                        <thead class="bg-confins-table-header" id="tableHeader">
+                            <!-- Header akan dirender melalui JavaScript -->
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="15" class="text-center py-8 text-gray-500 italic">
+                                    No data to display. Please select Collection Bucket Name and click Search.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="bg-confins-light text-white text-center text-[10px] py-1 mt-auto">
+                Copyright © AdIns 2011. All Right Reserved
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT UNTUK SIMULASI INTERAKTIF -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        corporate: '#0d3b66',
-                        accent: '#e63946',
+        // Data mentah nasabah (Sama persis untuk semua bucket, diambil dari screenshot)
+        const rawData = [
+            { office: "0024-<br>BEKASI", agrmnt: "2111972448", name: "SABRINA<br>IZZATUL<br>JANNAH", vip: "No /No", wop: "ADBNI", nextDue: "08/04/2026", od: 90, instAmt: 4178000, dueAmt: 12080147.27, osAr: 32970147.27, promise: "30/06/2026", score: 71.28, prob: "P09:BAD<br>CHARACTER", asset: "F 53 G M/T", plate: "B 2203<br>KZM", isResidivis: true },
+            { office: "0024-<br>BEKASI", agrmnt: "2210676476", name: "JEREMIA<br>SILAEN", vip: "No /No", wop: "ADBRI", nextDue: "02/05/2026", od: 66, instAmt: 4680000, dueAmt: 12555207.45, osAr: 82755207.45, promise: "26/05/2026", score: 43.58, prob: "P09:BAD<br>CHARACTER", asset: "AVANZA 1.5<br>G M/T", plate: "B 2889<br>KIC", isResidivis: true },
+            { office: "0024-<br>BEKASI", agrmnt: "2213071063", name: "MARTHEN<br>LUTHER<br>BANU", vip: "No /No", wop: "ADBCA", nextDue: "06/05/2026", od: 62, instAmt: 3300000, dueAmt: 9695386.35, osAr: 59195386.35, promise: "", score: 65.21, prob: "P09:BAD<br>CHARACTER", asset: "CALYA 1.2<br>G MT", plate: "B 2126<br>KID", isResidivis: false },
+            { office: "0049-<br>BEKASI -<br>REVO TOWN", agrmnt: "2237607997", name: "ANDI<br>ARISANDI", vip: "No /No", wop: "ADBCA", nextDue: "06/05/2026", od: 62, instAmt: 3700000, dueAmt: 11093000.00, osAr: 11093000.00, promise: "17/02/2025", score: 0.00, prob: "P06:PERMANENT<br>CASH FLOW", asset: "GRAN MAX<br>PU AC PS...", plate: "F 8063<br>HS", isResidivis: false }
+        ];
+
+        // Format angka ke Rupiah standard
+        const formatRp = (num) => {
+            return num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        };
+
+        function resetData() {
+            document.getElementById('bucketSelect').value = "";
+            document.getElementById('tableHeader').innerHTML = "";
+            document.getElementById('tableBody').innerHTML = `
+                <tr>
+                    <td colspan="15" class="text-center py-8 text-gray-500 italic">
+                        No data to display. Please select Collection Bucket Name and click Search.
+                    </td>
+                </tr>`;
+        }
+
+        function searchData() {
+            const bucket = document.getElementById('bucketSelect').value;
+            const tHead = document.getElementById('tableHeader');
+            const tBody = document.getElementById('tableBody');
+
+            if (!bucket) {
+                alert("Please select a Collection Bucket Name first.");
+                return;
+            }
+
+            // Copy data agar tidak merusak data asli
+            let displayData = [...rawData];
+            let isFO = (bucket === 'FO');
+
+            // Jika Bucket adalah FO (Sudah Di-Upgrade) -> Sortir Residivis di paling atas
+            if (isFO) {
+                displayData.sort((a, b) => (a.isResidivis === b.isResidivis) ? 0 : a.isResidivis ? -1 : 1);
+            }
+
+            // MENGGAMBAR HEADER TABEL
+            let headerHTML = `
+                <tr>
+                    <th>OFFICE<br>NAME</th>
+                    <th>AGREEMENT<br>NO</th>
+                    <th>CUSTOMER<br>NAME</th>
+                    <th>VIP/PREMIUM</th>
+                    <th>WOP</th>
+                    <th>NEXT DUE<br>DATE</th>
+                    <th>OVERDUE<br>DAYS</th>
+                    <th>INSTALLMENT<br>AMOUNT</th>
+                    <th>INSTALLMENT<br>DUE AMOUNT</th>
+            `;
+
+            // INJEKSI KOLOM KHUSUS UNTUK FO
+            if (isFO) {
+                headerHTML += `<th style="background-color:#9d005c;">PENALTY (0.2%/D)</th>`;
+                headerHTML += `<th style="background-color:#9d005c;">SYSTEM FLAG</th>`;
+            }
+
+            headerHTML += `
+                    <th>OS AR</th>
+                    <th>LAST<br>ACTIVITY<br>DT</th>
+                    <th>PROMISE<br>TO PAY DT</th>
+                    <th>COLL<br>SCORE</th>
+                    <th>TYPE OF<br>PROBLEM</th>
+                    <th>ASSET<br>DESCRIPTION</th>
+                    <th>LICENSE<br>PLATE<br>NO</th>
+                    <th>ACTION<br>PLAN</th>
+                    <th>NEXT PLAN<br>DATE</th>
+                    <th>ACTION</th>
+                </tr>
+            `;
+            tHead.innerHTML = headerHTML;
+
+            // MENGGAMBAR ISI TABEL
+            let bodyHTML = "";
+            displayData.forEach((row, index) => {
+                let rowClass = (index % 2 === 0) ? 'row-even' : 'row-odd';
+                
+                // Jika bucket FO dan nasabah adalah residivis, beri highlight merah tipis
+                if (isFO && row.isResidivis) {
+                    rowClass = 'highlight-row';
+                }
+
+                // Kalkulasi Denda (Pokok * 0.2% * Hari OD)
+                let denda = row.instAmt * 0.002 * row.od;
+
+                bodyHTML += `
+                    <tr class="${rowClass}">
+                        <td>${row.office}</td>
+                        <td class="text-blue-600 underline cursor-pointer">${row.agrmnt}</td>
+                        <td>${row.name}</td>
+                        <td class="text-center">${row.vip}</td>
+                        <td class="text-center">${row.wop}</td>
+                        <td class="text-center">${row.nextDue}</td>
+                        <td class="text-center font-bold ${row.od > 60 ? 'text-red-600' : ''}">${row.od}</td>
+                        <td class="text-right">${formatRp(row.instAmt)}</td>
+                        <td class="text-right">${formatRp(row.dueAmt)}</td>
+                `;
+
+                // TAMPILAN KHUSUS JIKA BUCKET FO DIPILIH
+                if (isFO) {
+                    bodyHTML += `<td class="text-right font-bold text-red-600">${formatRp(denda)}</td>`;
+                    
+                    if (row.isResidivis) {
+                        bodyHTML += `<td class="text-center"><span class="badge-residivis"><i class="fa-solid fa-triangle-exclamation"></i> OVD BERULANG</span></td>`;
+                    } else {
+                        bodyHTML += `<td class="text-center text-gray-400 text-[9px]">-</td>`;
                     }
                 }
-            }
+
+                bodyHTML += `
+                        <td class="text-right">${formatRp(row.osAr)}</td>
+                        <td></td>
+                        <td class="text-center">${row.promise}</td>
+                        <td class="text-center">${row.score.toFixed(2)}</td>
+                        <td>${row.prob}</td>
+                        <td>${row.asset}</td>
+                        <td class="text-center">${row.plate}</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-center space-y-1">
+                            <div class="cursor-pointer text-orange-500 hover:text-orange-700" title="Edit Action Plan">
+                                <i class="fa-solid fa-pencil"></i>
+                            </div>
+                `;
+
+                // TOMBOL CETAK SP KHUSUS HANYA UNTUK FO & NASABAH RESIDIVIS
+                if (isFO && row.isResidivis) {
+                    bodyHTML += `
+                            <button class="btn-sp" onclick="alert('Mencetak Surat Peringatan Khusus untuk ${row.name.replace(/<br>/g, ' ')}')">
+                                <i class="fa-solid fa-print"></i> Cetak SP
+                            </button>
+                    `;
+                }
+
+                bodyHTML += `
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tBody.innerHTML = bodyHTML;
         }
     </script>
-</head>
-<body class="bg-gray-50 font-sans text-gray-800">
-
-    <!-- Top Navigation Bar -->
-    <nav class="bg-corporate text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <i class="fa-solid fa-car-side text-2xl mr-3"></i>
-                    <span class="font-bold text-xl tracking-wider">CONFINS <span class="text-gray-300 text-sm font-normal ml-2">v.3.2</span></span>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <span class="text-sm bg-blue-800 px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot mr-1"></i> Cabang Jakarta Sentral</span>
-                    <div class="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center text-corporate font-bold">
-                        FO
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        <!-- Header Section -->
-        <div class="flex justify-between items-end mb-6">
-            <div>
-                <h1 class="text-2xl font-bold text-gray-900">Bucket Penanganan Harian (8 - 30 Hari)</h1>
-                <p class="text-sm text-gray-500 mt-1">Daftar tugas Field Officer. Sistem otomatis mengurutkan prioritas berdasarkan riwayat keterlambatan.</p>
-            </div>
-            <div>
-                <button class="bg-corporate hover:bg-blue-800 text-white px-4 py-2 rounded shadow transition">
-                    <i class="fa-solid fa-download mr-2"></i> Export Data
-                </button>
-            </div>
-        </div>
-
-        <!-- Info Alert -->
-        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded shadow-sm">
-            <div class="flex">
-                <div class="flex-shrink-0">
-                    <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
-                </div>
-                <div class="ml-3">
-                    <h3 class="text-sm font-medium text-blue-800">System Update: Auto-Flagging & SP Khusus</h3>
-                    <p class="text-sm text-blue-700 mt-1">
-                        Aplikasi dengan riwayat menunggak >2 kali dalam 6 bulan terakhir mendapat flag <span class="font-bold text-accent">OVD Berulang</span>. Fitur <b>Cetak Surat Peringatan Khusus (Hard-Scripting)</b> hanya akan terbuka untuk aplikasi yang ter-flagging.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Data Table -->
-        <div class="bg-white rounded-lg shadow overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-100">
-                        <tr>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">No. Kontrak / Nama</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Unit / Nopol</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">OD (Hari)</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Angsuran Pokok</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Denda (0,2%/hr)</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Flagging Sistem</th>
-                            <th scope="col" class="px-4 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        
-                        <!-- ROW 1: PRIORITAS (OVD Berulang) -->
-                        <tr class="bg-red-50 hover:bg-red-100 transition border-l-4 border-l-accent">
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm font-bold text-gray-900">01299384756</div>
-                                <div class="text-sm text-gray-600">Budi Santoso</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900">Avanza 1.5 G CVT</div>
-                                <div class="text-xs text-gray-500">B 1234 XYZ</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm font-bold text-accent">
-                                14 Hari
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                Rp 4.500.000
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm font-bold text-red-600">
-                                Rp 126.000
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200">
-                                    <i class="fa-solid fa-triangle-exclamation mr-1 mt-0.5"></i> OVD BERULANG
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <div class="flex flex-col space-y-1.5 w-36 mx-auto">
-                                    <button class="bg-accent text-white px-2 py-1.5 rounded hover:bg-red-700 text-xs font-bold transition shadow-sm">
-                                        Handling Plan
-                                    </button>
-                                    <!-- Tombol Eksklusif Cetak SP Khusus -->
-                                    <button class="bg-yellow-500 text-gray-900 px-2 py-1.5 rounded hover:bg-yellow-600 text-xs font-bold transition shadow-sm border border-yellow-600">
-                                        <i class="fa-solid fa-print mr-1"></i> Cetak SP Khusus
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- ROW 2: PRIORITAS (OVD Berulang) -->
-                        <tr class="bg-red-50 hover:bg-red-100 transition border-l-4 border-l-accent">
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm font-bold text-gray-900">01299381122</div>
-                                <div class="text-sm text-gray-600">Siti Aminah</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900">Raize 1.0T GR Sport</div>
-                                <div class="text-xs text-gray-500">B 5678 ABC</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm font-bold text-accent">
-                                12 Hari
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                Rp 6.200.000
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm font-bold text-red-600">
-                                Rp 148.800
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-100 text-red-800 border border-red-200">
-                                    <i class="fa-solid fa-triangle-exclamation mr-1 mt-0.5"></i> OVD BERULANG
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <div class="flex flex-col space-y-1.5 w-36 mx-auto">
-                                    <button class="bg-accent text-white px-2 py-1.5 rounded hover:bg-red-700 text-xs font-bold transition shadow-sm">
-                                        Handling Plan
-                                    </button>
-                                    <!-- Tombol Eksklusif Cetak SP Khusus -->
-                                    <button class="bg-yellow-500 text-gray-900 px-2 py-1.5 rounded hover:bg-yellow-600 text-xs font-bold transition shadow-sm border border-yellow-600">
-                                        <i class="fa-solid fa-print mr-1"></i> Cetak SP Khusus
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- ROW 3: NORMAL -->
-                        <tr class="hover:bg-gray-50 transition border-l-4 border-l-transparent">
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm font-bold text-gray-900">01299388899</div>
-                                <div class="text-sm text-gray-600">Agus Pratama</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900">Innova Zenix 2.0 V</div>
-                                <div class="text-xs text-gray-500">B 9999 DEF</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                9 Hari
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                Rp 8.100.000
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                Rp 145.800
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 border border-green-200">
-                                    Baru Pertama OVD
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <div class="flex flex-col space-y-1.5 w-36 mx-auto">
-                                    <button class="bg-gray-200 text-gray-800 px-2 py-1.5 rounded hover:bg-gray-300 text-xs font-bold transition shadow-sm">
-                                        Handling Plan
-                                    </button>
-                                    <!-- Fitur Cetak SP Khusus Tidak Ada Disini -->
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- ROW 4: NORMAL -->
-                        <tr class="hover:bg-gray-50 transition border-l-4 border-l-transparent">
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm font-bold text-gray-900">01299384455</div>
-                                <div class="text-sm text-gray-600">Dewi Lestari</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900">Agya 1.2 G</div>
-                                <div class="text-xs text-gray-500">B 4321 JKL</div>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                8 Hari
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
-                                Rp 3.200.000
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                Rp 51.200
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 border border-green-200">
-                                    Baru Pertama OVD
-                                </span>
-                            </td>
-                            <td class="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                <div class="flex flex-col space-y-1.5 w-36 mx-auto">
-                                    <button class="bg-gray-200 text-gray-800 px-2 py-1.5 rounded hover:bg-gray-300 text-xs font-bold transition shadow-sm">
-                                        Handling Plan
-                                    </button>
-                                    <!-- Fitur Cetak SP Khusus Tidak Ada Disini -->
-                                </div>
-                            </td>
-                        </tr>
-
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Pagination Footer -->
-            <div class="bg-white px-4 py-3 border-t border-gray-200 flex items-center justify-between sm:px-6">
-                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-                    <div>
-                        <p class="text-sm text-gray-700">
-                            Menampilkan <span class="font-medium">1</span> s/d <span class="font-medium">4</span> dari <span class="font-medium">45</span> data bucket
-                        </p>
-                    </div>
-                    <div>
-                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-                            <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
-                                <span>Previous</span>
-                            </a>
-                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-blue-600 text-sm font-medium">
-                                1
-                            </a>
-                            <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 text-sm font-medium">
-                                2
-                            </a>
-                            <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
-                                <span>Next</span>
-                            </a>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
 </body>
 </html>
